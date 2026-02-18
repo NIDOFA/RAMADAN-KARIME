@@ -92,21 +92,34 @@ window.addEventListener('DOMContentLoaded', () => {
 
     } else {
         // --- MOBILE: Follow Gyroscope (Tilt) ---
+        // We use 'requestPermission' for iOS 13+ if needed, though standard implementations vary.
+        // For this snippet, we assume standard API access or Android behavior.
+
         if (window.DeviceOrientationEvent) {
             window.addEventListener("deviceorientation", (event) => {
-                // gamma: left-to-right tilt (-90 to 90)
-                // beta: front-to-back tilt (-180 to 180)
-                
-                // We clamp values to prevent the card from flipping too far
-                let rotateY = event.gamma / 5; 
-                let rotateX = event.beta / 5;
+                // Gamma: Left-to-Right tilt (-90 to 90). 
+                // No change needed here; holding it straight means gamma is ~0.
+                let rotateY = event.gamma / 5;
 
-                // Simple limits to keep text readable
-                if(rotateY > 20) rotateY = 20;
-                if(rotateY < -20) rotateY = -20;
-                if(rotateX > 20) rotateX = 20;
-                if(rotateX < -20) rotateX = -20;
+                // Beta: Front-to-Back tilt (-180 to 180).
+                // 0 = Flat on table. 90 = Standing vertical.
+                // We want 90 to be our "0" point.
+                // So we take (beta - 90).
+                let rotateX = (event.beta - 90) / 5;
 
+                // --- LIMITS (Clamping) ---
+                // We clamp the values so the card doesn't flip over completely
+                const maxRotation = 20;
+
+                if (rotateY > maxRotation) rotateY = maxRotation;
+                if (rotateY < -maxRotation) rotateY = -maxRotation;
+
+                if (rotateX > maxRotation) rotateX = maxRotation;
+                if (rotateX < -maxRotation) rotateX = -maxRotation;
+
+                // Apply rotation
+                // Note: On mobile, positive Beta usually tilts toward user, so we might need to invert logic depending on preference.
+                // Standard: rotateX is based on beta.
                 card.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
             }, true);
         }
@@ -114,7 +127,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
 
     // --- 3. MUSIC PLAYER (Unchanged) ---
-    
+
     const audio = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
     let isPlaying = false;
