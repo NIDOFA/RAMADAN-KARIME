@@ -1,7 +1,6 @@
 window.addEventListener('DOMContentLoaded', () => {
 
-    // Stars
-
+    // --- 1. STARS BACKGROUND (Unchanged) ---
     const canvas = document.getElementById('star-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -68,30 +67,53 @@ window.addEventListener('DOMContentLoaded', () => {
     initStars();
     animateStars();
 
-    // Card 3D Effect
+
+    // --- 2. CARD 3D EFFECT (Modified) ---
 
     const card = document.getElementById('card');
     const container = document.body;
 
-    container.addEventListener('mousemove', (e) => {
-        const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-        const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+    // Check if the device has a mouse (Desktop) vs Touch (Mobile)
+    const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-        card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-    });
+    if (isDesktop) {
+        // --- DESKTOP: Follow Mouse Cursor ---
+        container.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
 
-    container.addEventListener('mouseleave', () => {
-        card.style.transform = `rotateY(0deg) rotateX(0deg)`;
-    });
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
 
-    if (window.DeviceOrientationEvent) {
-        window.addEventListener("deviceorientation", function (event) {
-            const rotateY = event.gamma / 5;
-            const rotateX = event.beta / 5;
-        }, true);
+        // Reset when mouse leaves window
+        container.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+    } else {
+        // --- MOBILE: Follow Gyroscope (Tilt) ---
+        if (window.DeviceOrientationEvent) {
+            window.addEventListener("deviceorientation", (event) => {
+                // gamma: left-to-right tilt (-90 to 90)
+                // beta: front-to-back tilt (-180 to 180)
+                
+                // We clamp values to prevent the card from flipping too far
+                let rotateY = event.gamma / 5; 
+                let rotateX = event.beta / 5;
+
+                // Simple limits to keep text readable
+                if(rotateY > 20) rotateY = 20;
+                if(rotateY < -20) rotateY = -20;
+                if(rotateX > 20) rotateX = 20;
+                if(rotateX < -20) rotateX = -20;
+
+                card.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+            }, true);
+        }
     }
 
-    // Music Player
+
+    // --- 3. MUSIC PLAYER (Unchanged) ---
     
     const audio = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
@@ -118,6 +140,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     audio.volume = 0.5;
 
+    // Try Auto-play
     audio.play().then(() => {
         isPlaying = true;
         musicBtn.textContent = '🔊';
