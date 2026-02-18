@@ -1,0 +1,274 @@
+:root {
+    --gold-primary: #ffd700;
+    --gold-secondary: #bf953f;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    background-color: #050505;
+    background-image: radial-gradient(circle at 50% 0%, #1a1f35 0%, #050505 80%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Amiri', serif;
+    overflow: hidden;
+    color: white;
+    perspective: 1000px;
+}
+
+#star-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.card-container {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    width: 90%;
+    max-width: 400px;
+    height: 90vh;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    height: 100%;
+    padding: 2vh 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(20px);
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: skewX(-15deg);
+    animation: shine 6s infinite;
+}
+
+.moon-icon {
+    font-size: 8vh;
+    margin: 0;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+    animation: float 4s ease-in-out infinite;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.bismillah {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.5vh;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1s;
+}
+
+h1 {
+    font-family: 'Amiri', serif;
+    font-size: 5vh;
+    line-height: 1.2;
+    margin: 0;
+    background: linear-gradient(to bottom, var(--gold-primary), var(--gold-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    letter-spacing: -1px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards 0.5s;
+}
+
+.divider {
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--gold-secondary), transparent);
+    margin: 0 auto;
+    opacity: 0;
+    animation: widthExpand 1s ease forwards 1.2s;
+}
+
+.message {
+    font-size: 2.2vh;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 1s ease forwards 1.5s;
+}
+
+.prayer {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    font-size: 2vh;
+    color: #a7b3ce;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 1s ease forwards 2s;
+}
+
+.signature-box {
+    margin: 0;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards 2.5s;
+}
+
+.signature {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 300;
+    font-size: 1.8vh;
+    letter-spacing: 3px;
+    color: var(--gold-primary);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 1vh 3vh;
+    border-radius: 50px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.signature:hover {
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    cursor: default;
+}
+
+/* Music Button Styling */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    /* Glass effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--gold-primary);
+    /* Gold icon color */
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1000;
+    /* Ensure it's on top of everything */
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.music-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    border-color: var(--gold-primary);
+}
+
+.music-btn.pulsing {
+    animation: btnPulse 2s infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        left: 200%;
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes widthExpand {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 60px;
+        opacity: 1;
+    }
+}
+
+@keyframes btnPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 215, 0, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+    }
+}
